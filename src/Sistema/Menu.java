@@ -1,0 +1,48 @@
+package Sistema;
+
+import java.util.Scanner;
+
+public class Menu {
+    Scanner scanner = new Scanner(System.in);
+
+    public int opcao = 1;
+    public double valorDeposito;
+    public double valorSaque;
+
+    public void menuOpcoes(Conta conta) {
+        while (opcao != 0) {
+            System.out.println("MENU DE OPÇÕES");
+            System.out.println("----- Escolha a opção -----");
+            System.out.println("1 - Depositar");
+            System.out.println("2 - Sacar");
+            System.out.println("3 - Consultar Saldo");
+            System.out.println("0 - Sair");
+            opcao = scanner.nextInt();
+            switch (opcao) {
+                case 1:
+                    System.out.println("===== FUNÇÃO DE DEPOSITO =====");
+                    System.out.println();
+
+                    System.out.print("Digite o valor desejado para depositar: ");
+                    valorDeposito = scanner.nextDouble();
+                    conta.depositar(valorDeposito);
+                    break;
+                case 2:
+                    System.out.println("===== FUNÇÃO DE SAQUE =====");
+                    System.out.println();
+
+                    System.out.print("Digite o valor do saque: ");
+                    valorSaque = scanner.nextDouble();
+                    conta.sacar(valorSaque);
+                    break;
+                case 3:
+                    System.out.println("===== FUNÇÃO CONSULTAR SALDO =====");
+                    conta.exibirInformacoes();
+                    break;
+                case 0:
+                    System.out.println("Saindo.....");
+                    break;
+            }
+        }
+    }
+}

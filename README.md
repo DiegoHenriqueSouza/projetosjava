@@ -9,9 +9,9 @@ Atualmente, ele simula uma conta com saldo inicial e permite realizar operaçõe
 - Sacar valores
 - Consultar saldo
 - Menu interativo com validações básicas
+- **Refatorado para OO** → reorganizar o código em classes e objetos
 
 ## Próximas melhorias
-- **Refatoração para OO** → reorganizar o código em classes e objetos
 - **Service Layer** → separar regras de negócio em camadas
 - **Herança** → criar hierarquia de classes para contas e serviços
 - **Polimorfismo** → permitir diferentes comportamentos para operações
@@ -22,7 +22,7 @@ Atualmente, ele simula uma conta com saldo inicial e permite realizar operaçõe
 - **Documentação** → comentários e guias para facilitar manutenção
 
 ## Estrutura do projeto
-- `src/main/java` → código-fonte principal
+- `src/Sistema/java` → código-fonte principal
 - `.gitignore` configurado para ignorar arquivos da IDE e builds
 
 ## Como executar
