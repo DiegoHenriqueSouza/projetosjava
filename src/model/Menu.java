@@ -1,9 +1,12 @@
-package Sistema;
+package model;
+
+import service.ContaService;
 
 import java.util.Scanner;
 
 public class Menu {
     Scanner scanner = new Scanner(System.in);
+    ContaService service = new ContaService();
 
     public int opcao = 1;
     public double valorDeposito;
@@ -25,7 +28,7 @@ public class Menu {
 
                     System.out.print("Digite o valor desejado para depositar: ");
                     valorDeposito = scanner.nextDouble();
-                    conta.depositar(valorDeposito);
+                    service.depositar(conta, valorDeposito);
                     break;
                 case 2:
                     System.out.println("===== FUNÇÃO DE SAQUE =====");
@@ -33,11 +36,11 @@ public class Menu {
 
                     System.out.print("Digite o valor do saque: ");
                     valorSaque = scanner.nextDouble();
-                    conta.sacar(valorSaque);
+                    service.sacar(conta, valorSaque);
                     break;
                 case 3:
                     System.out.println("===== FUNÇÃO CONSULTAR SALDO =====");
-                    conta.exibirInformacoes();
+                    service.exibirInformacoes(conta);
                     break;
                 case 0:
                     System.out.println("Saindo.....");

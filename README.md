@@ -1,4 +1,4 @@
-# Sistema Bancário em Java
+# main Bancário em Java
 
 Este projeto é um sistema bancário simples desenvolvido em Java.  
 Atualmente, ele simula uma conta com saldo inicial e permite realizar operações básicas através de um menu interativo.
@@ -12,7 +12,7 @@ Atualmente, ele simula uma conta com saldo inicial e permite realizar operaçõe
 - **Refatorado para OO** → reorganizar o código em classes e objetos
 
 ## Próximas melhorias
-- **Service Layer** → separar regras de negócio em camadas
+- **service Layer** → separar regras de negócio em camadas
 - **Herança** → criar hierarquia de classes para contas e serviços
 - **Polimorfismo** → permitir diferentes comportamentos para operações
 - **Enum** → definir tipos fixos (ex.: tipo de conta)
@@ -22,7 +22,7 @@ Atualmente, ele simula uma conta com saldo inicial e permite realizar operaçõe
 - **Documentação** → comentários e guias para facilitar manutenção
 
 ## Estrutura do projeto
-- `src/Sistema/java` → código-fonte principal
+- `src/main/java` → código-fonte principal
 - `.gitignore` configurado para ignorar arquivos da IDE e builds
 
 ## Como executar
