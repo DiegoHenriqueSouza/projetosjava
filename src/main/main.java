@@ -1,13 +1,13 @@
 package main;
 
-import model.Conta;
-import model.Menu;
+import model.*;
 
 public class main {
     static void main(String[] args) {
-        Conta conta1 = new Conta("Heloisa", 100, 18);
-        Conta conta2 = new Conta("Diego", 2000000, 22);
+        Conta contaSalario = new ContaSalario("Conta Salario", 100, 1);
+        Conta contaCorrente = new ContaCorrente("Conta Corrente ", 1000, 2, 5);
+        Conta contaPremium = new ContaPremium("Conta Premium", 10000, 3);
         Menu menuUsuario = new Menu();
-        menuUsuario.menuOpcoes(conta1);
+        menuUsuario.menuOpcoes(contaPremium);
     }
 }

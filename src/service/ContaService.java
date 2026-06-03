@@ -1,8 +1,12 @@
 package service;
 
 import model.Conta;
+import model.ContaCorrente;
+import model.ContaPremium;
+import model.ContaSalario;
 
 public class ContaService {
+
     public void exibirInformacoes(Conta conta) {
         System.out.println("Conta: " + conta.getNumeroConta());
         System.out.println("Nome: " + conta.getNome());
@@ -28,9 +32,18 @@ public class ContaService {
         } else if (conta.getSaldo() < valorDigitado) {
             System.out.println("Valor insuficiente, SALDO MENOR QUE VALOR DO SAQUE !");
             System.out.println("Transação CANCELADA!....");
-        } else {
-            conta.setSaldo(conta.getSaldo() - valorDigitado);
+        } else if (conta instanceof ContaCorrente contaCorrente) {
+            conta.setSaldo(conta.getSaldo() - (valorDigitado + contaCorrente.getTaxaSaque()));
             System.out.println("Saque Realizado com sucesso !");
+        } else if (conta instanceof ContaSalario contaSalario) {
+            if (contaSalario.getSaquesRealizados() >= contaSalario.getLimiteSaque()) {
+                System.out.println("Limite Diário atingido, tente novamente mais tarde");
+            } else {
+                conta.setSaldo(conta.getSaldo() - valorDigitado);
+                contaSalario.maisUmSaque();
+            }
+        } else if (conta instanceof ContaPremium) {
+            conta.setSaldo(conta.getSaldo() - valorDigitado);
         }
     }
 }

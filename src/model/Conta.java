@@ -16,10 +16,6 @@ public class Conta {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
     public double getSaldo() {
         return saldo;
     }
@@ -32,7 +28,4 @@ public class Conta {
         return numeroConta;
     }
 
-    public void setNumeroConta(int numeroConta) {
-        this.numeroConta = numeroConta;
-    }
 }

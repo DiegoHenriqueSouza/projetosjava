@@ -10,9 +10,9 @@ Atualmente, ele simula uma conta com saldo inicial e permite realizar operaçõe
 - Consultar saldo
 - Menu interativo com validações básicas
 - **Refatorado para OO** → reorganizar o código em classes e objetos
+- **service Layer** → separando regras de negócio em camadas
 
 ## Próximas melhorias
-- **service Layer** → separar regras de negócio em camadas
 - **Herança** → criar hierarquia de classes para contas e serviços
 - **Polimorfismo** → permitir diferentes comportamentos para operações
 - **Enum** → definir tipos fixos (ex.: tipo de conta)
