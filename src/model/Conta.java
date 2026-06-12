@@ -1,6 +1,6 @@
 package model;
 
-public class Conta {
+public abstract class Conta {
 
     private String nome;
     private double saldo;
@@ -27,5 +27,7 @@ public class Conta {
     public int getNumeroConta() {
         return numeroConta;
     }
+
+    public abstract boolean sacar(double valor);
 
 }
