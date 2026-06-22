@@ -20,30 +20,53 @@ public class Menu {
             System.out.println("2 - Sacar");
             System.out.println("3 - Consultar Saldo");
             System.out.println("0 - Sair");
-            opcao = scanner.nextInt();
+
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+            } else {
+                System.out.println("Opção Inválida. Digite apenas numeros.");
+                scanner.next();
+                continue;
+            }
+
             switch (opcao) {
                 case 1:
                     System.out.println("===== FUNÇÃO DE DEPOSITO =====");
                     System.out.println();
 
                     System.out.print("Digite o valor desejado para depositar: ");
-                    valorDeposito = scanner.nextDouble();
-                    service.depositar(conta, valorDeposito);
-                    break;
+                    if (scanner.hasNextDouble()) {
+                        valorDeposito = scanner.nextDouble();
+                        service.depositar(conta, valorDeposito);
+                        break;
+                    } else {
+                        System.out.println("Valor inválido. Digite apenas numeros. ");
+                        scanner.next();
+                        break;
+                    }
                 case 2:
                     System.out.println("===== FUNÇÃO DE SAQUE =====");
                     System.out.println();
 
                     System.out.print("Digite o valor do saque: ");
-                    valorSaque = scanner.nextDouble();
-                    service.sacar(conta, valorSaque);
-                    break;
+                    if (scanner.hasNextDouble()) {
+                        valorSaque = scanner.nextDouble();
+                        service.sacar(conta, valorSaque);
+                        break;
+                    } else {
+                        System.out.println("Valor inválido. Digite apenas numeros. ");
+                        scanner.next();
+                        break;
+                    }
                 case 3:
                     System.out.println("===== FUNÇÃO CONSULTAR SALDO =====");
                     service.exibirInformacoes(conta);
                     break;
                 case 0:
                     System.out.println("Saindo.....");
+                    break;
+                default:
+                    System.out.println("Opção Inválida. Escolha uma opção do menu. ");
                     break;
             }
         }

@@ -28,6 +28,6 @@ public abstract class Conta {
         return numeroConta;
     }
 
-    public abstract boolean sacar(double valor);
+    public abstract ResultadoOperacao sacar(double valor);
 
 }

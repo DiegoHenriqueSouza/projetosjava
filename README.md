@@ -10,15 +10,20 @@ Em desenvolvimento.
 
 Atualmente o sistema ja usa heranca e polimorfismo para aplicar regras diferentes de saque em cada tipo de conta.
 Tambem possui validacoes iniciais para impedir depositos e saques com valor menor ou igual a zero.
+As operacoes agora retornam mensagens mais especificas usando um enum de resultado.
+O menu tambem trata entradas invalidas, evitando erros quando o usuario digita textos no lugar de numeros.
 
 ## Funcionalidades atuais
 
 - Criacao manual de contas no codigo
 - Menu interativo no terminal
+- Validacao de opcoes invalidas no menu
+- Validacao de entrada numerica para deposito e saque
 - Deposito de valores
 - Saque de valores
 - Validacao basica para deposito invalido
 - Validacao basica para saque invalido
+- Mensagens de retorno mais claras para sucesso e falha
 - Consulta de informacoes da conta
 - Regras de saque diferentes por tipo de conta
 - Separacao inicial entre modelos e camada de servico
@@ -49,8 +54,10 @@ Tambem possui validacoes iniciais para impedir depositos e saques com valor meno
 - Polimorfismo
 - Metodos abstratos
 - Sobrescrita de metodos com `@Override`
+- Enum para representar resultados de operacoes
 - Separacao de responsabilidades
 - Entrada de dados com `Scanner`
+- Validacao de entrada com `hasNextInt()` e `hasNextDouble()`
 - Regras de negocio simples
 
 ## Estrutura atual
@@ -65,6 +72,7 @@ src/
     ContaPremium.java
     ContaSalario.java
     Menu.java
+    ResultadoOperacao.java
   service/
     ContaService.java
 ```
@@ -83,34 +91,20 @@ git clone https://github.com/DiegoHenriqueSouza/projetosjava.git
 
 ## Melhorias futuras
 
-### 1. Melhorar as mensagens de retorno
-
-- Trocar mensagens genericas, como `Falha no saque`, por mensagens mais claras.
-- Informar quando o erro for saldo insuficiente.
-- Informar quando o erro for limite de saque atingido.
-- Informar quando o valor digitado for invalido.
-- Padronizar as mensagens de erro de deposito e saque.
-
-### 2. Tratar entradas invalidas no menu
-
-- Evitar que o programa quebre quando o usuario digitar letras no lugar de numeros.
-- Criar uma validacao para opcoes inexistentes.
-- Melhorar a experiencia de uso no terminal.
-
-### 3. Criar historico de transacoes
+### 1. Criar historico de transacoes
 
 - Criar uma classe `Transacao`.
 - Registrar deposito e saque.
 - Guardar valor, tipo da operacao, data/hora e saldo apos a operacao.
 - Exibir um extrato da conta.
 
-### 4. Usar Collections
+### 2. Usar Collections
 
 - Usar `ArrayList` para armazenar transacoes.
 - Depois, usar uma lista de contas.
 - Permitir selecionar uma conta pelo numero.
 
-### 5. Adicionar testes automatizados
+### 3. Adicionar testes automatizados
 
 - Adicionar JUnit ao projeto.
 - Testar deposito.
@@ -122,31 +116,30 @@ git clone https://github.com/DiegoHenriqueSouza/projetosjava.git
 - Testar limite da conta salario.
 - Testar limite adicional da conta premium.
 
-### 6. Organizar o projeto com Maven
+### 4. Organizar o projeto com Maven
 
 - Criar um arquivo `pom.xml`.
 - Usar a estrutura padrao `src/main/java` e `src/test/java`.
 - Facilitar a execucao de testes e o uso de dependencias.
 
-### 7. Usar BigDecimal para dinheiro
+### 5. Usar BigDecimal para dinheiro
 
 - Substituir `double` por `BigDecimal`.
 - Evitar problemas de precisao em calculos financeiros.
 - Praticar uma abordagem mais adequada para valores monetarios.
 
-### 8. Criar enums
+### 6. Expandir o uso de enums
 
-- Criar `TipoConta`.
-- Criar `TipoTransacao`.
+- Criar enums como `TipoConta` e `TipoTransacao`.
 - Evitar textos soltos e repetidos no codigo.
 
-### 9. Persistir dados em arquivo
+### 7. Persistir dados em arquivo
 
 - Salvar contas e transacoes em arquivo.
 - Carregar dados ao iniciar o programa.
 - Praticar leitura e escrita de arquivos.
 
-### 10. Evoluir para uma API REST
+### 8. Evoluir para uma API REST
 
 - Criar uma versao futura com Spring Boot.
 - Criar endpoints para conta, deposito, saque, transferencia e extrato.

@@ -10,15 +10,21 @@ public class ContaSalario extends Conta {
     }
 
     @Override
-    public boolean sacar(double valorDigitado) {
-        if (saquesRealizados >= limiteSaque) {
-            return false;
+    public ResultadoOperacao sacar(double valorDigitado) {
+        if (valorDigitado <= 0) {
+            return ResultadoOperacao.VALOR_INVALIDO;
         }
+
+        if (saquesRealizados >= limiteSaque) {
+            return ResultadoOperacao.LIMITE_SAQUE_ATINGIDO;
+        }
+
         if (valorDigitado <= getSaldo()) {
             setSaldo(getSaldo() - valorDigitado);
             saquesRealizados++;
-            return true;
+            return ResultadoOperacao.SAQUE_REALIZADO;
         }
-        return false;
+
+        return ResultadoOperacao.SALDO_INSUFICIENTE;
     }
 }

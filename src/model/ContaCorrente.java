@@ -14,12 +14,17 @@ public class ContaCorrente extends Conta {
     }
 
     @Override
-    public boolean sacar(double valorDigitado) {
+    public ResultadoOperacao sacar(double valorDigitado) {
+        if (valorDigitado <= 0) {
+            return ResultadoOperacao.VALOR_INVALIDO;
+        }
+
         double totTaxa = (valorDigitado * taxaSaque) / 100;
         if (valorDigitado + totTaxa <= getSaldo()) {
             setSaldo(getSaldo() - (valorDigitado + totTaxa));
-            return true;
+            return ResultadoOperacao.SAQUE_REALIZADO;
         }
-        return false;
+
+        return ResultadoOperacao.SALDO_INSUFICIENTE;
     }
 }
