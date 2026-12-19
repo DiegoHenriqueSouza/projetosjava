@@ -19,6 +19,7 @@ public class Menu {
             System.out.println("1 - Depositar");
             System.out.println("2 - Sacar");
             System.out.println("3 - Consultar Saldo");
+            System.out.println("4 - Reverter Operação");
             System.out.println("0 - Sair");
 
             if (scanner.hasNextInt()) {
@@ -61,6 +62,10 @@ public class Menu {
                 case 3:
                     System.out.println("===== FUNÇÃO CONSULTAR SALDO =====");
                     service.exibirInformacoes(conta);
+                    break;
+                case 4:
+                    System.out.println("===== FUNÇÃO DESFAZER OPERAÇÃO =====");
+                    service.desfazerUltimaOperacao();
                     break;
                 case 0:
                     System.out.println("Saindo.....");

@@ -15,11 +15,19 @@ public class ContaPremium extends Conta {
             return ResultadoOperacao.VALOR_INVALIDO;
         }
 
-        if (valorDigitado <= getSaldo() + limite) {
+        if (valorDigitado <= getSaldo()){
             setSaldo(getSaldo() - valorDigitado);
             return ResultadoOperacao.SAQUE_REALIZADO;
         }
 
+        if (valorDigitado <= getSaldo() + limite) {
+            double excedente = valorDigitado - getSaldo();
+            setSaldo(getSaldo() - valorDigitado);
+            limite -= excedente;
+            return ResultadoOperacao.SAQUE_REALIZADO;
+        }
+
         return ResultadoOperacao.SALDO_INSUFICIENTE;
+
     }
 }
