@@ -14,7 +14,7 @@ public class Main {
 
         while (!filaAtendimento.isEmpty()){
             Conta contaAtual = filaAtendimento.dequeue();
-            System.out.println("Atendendo o Usuário " + contaAtual.getNome());
+            System.out.println("=== Bem Vindo de Volta === " + contaAtual.getNome());
             menu.menuOpcoes(contaAtual);
         }
 
