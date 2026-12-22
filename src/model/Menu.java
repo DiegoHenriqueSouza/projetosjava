@@ -8,11 +8,12 @@ public class Menu {
     Scanner scanner = new Scanner(System.in);
     ContaService service = new ContaService();
 
-    public int opcao = 1;
+    public int opcao;
     public double valorDeposito;
     public double valorSaque;
 
     public void menuOpcoes(Conta conta) {
+        opcao = 1;
         while (opcao != 0) {
             System.out.println("MENU DE OPÇÕES");
             System.out.println("----- Escolha a opção -----");
